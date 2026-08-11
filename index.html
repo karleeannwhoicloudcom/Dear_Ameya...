@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Somehow, Always you.</title>
+<style>
+:root{--cream:#eee6d8;--paper:#faf6ef;--brown:#392c24;--muted:#766457;--green:#304d3b;--red:#8f3f3f;--gold:#a4865f;--ink:#211915;--line:#69584a2b}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--cream);color:var(--brown);font-family:Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
+.serif,h1,h2,h3,.quote,.letter{font-family:Georgia,'Times New Roman',serif}
+header{position:fixed;z-index:40;top:0;left:0;right:0;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#eee6d8dd,#eee6d800)}
+.logo{font-family:Georgia,serif;font-size:21px} .logo .one{color:var(--green)} .cross{border:0;background:none;color:var(--brown);font-size:18px;cursor:pointer;padding:4px 8px}
+#prayer{display:none;position:fixed;z-index:100;top:62px;right:18px;width:min(420px,calc(100vw - 36px));background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 80px #2d211b33;line-height:1.6;font-size:13px;white-space:pre-line}
+#ambient{position:fixed;inset:0;z-index:-2;overflow:hidden} .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.14;transition:transform .08s linear,opacity .1s}
+.a{width:46vw;height:46vw;background:var(--green);left:-15vw;top:10vh} .b{width:40vw;height:40vw;background:var(--red);right:-12vw;bottom:4vh} .c{width:28vw;height:28vw;background:var(--gold);left:38vw;top:44vh}
+section{min-height:100svh;padding:100px 7vw 80px;display:grid;place-items:center;position:relative} .wrap{width:min(960px,100%);margin:auto}
+.hero{text-align:center} .eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:var(--muted);margin-bottom:22px} h1{font-size:clamp(70px,14vw,150px);line-height:.8;letter-spacing:-.055em;margin:0} h1 span{color:var(--red)} .sub{font-family:Georgia,serif;font-size:clamp(23px,4vw,38px);line-height:1.1;max-width:720px;margin:34px auto} .enter{border:0;background:none;color:var(--brown);text-transform:uppercase;letter-spacing:.2em;font-size:10px;cursor:pointer;padding:18px}
+.card{background:#faf6efe5;border:1px solid var(--line);border-radius:30px;padding:clamp(28px,5vw,62px);box-shadow:0 30px 100px #49382a12;backdrop-filter:blur(12px)} h2{font-size:clamp(48px,7vw,80px);line-height:.92;margin:0} .center{text-align:center} .text{max-width:740px;margin:28px auto 0;color:#625247;line-height:1.85;font-size:16px} .text p{margin:0 0 17px}
+.timeline{margin-top:38px;border-left:1px solid var(--line);padding-left:28px} .event{position:relative;padding:0 0 40px} .event:before{content:"";position:absolute;left:-35px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--cream);border:2px solid var(--green)} .event:nth-child(even):before{border-color:var(--red)} .date{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)} .event h3{font-size:32px;margin:7px 0} .event p{margin:0;color:#67574b;line-height:1.7;font-size:14px}
+.memory{display:grid;grid-template-columns:.9fr 1.1fr;gap:35px;align-items:center} .old-photo{background:#f7f0e5;padding:10px 10px 34px;box-shadow:0 18px 45px #30251f25;transform:rotate(-2.5deg)} .old-photo img{width:100%;display:block;filter:saturate(.85)} .scribble{font-family:Georgia,serif;font-style:italic;text-align:center;margin-top:12px;color:#735e50}
+.quote{font-size:clamp(39px,6vw,72px);line-height:.98;text-align:center} .quote em{font-style:normal;color:var(--green)} .red{color:var(--red)}
+.photo-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:35px} .photo-strip img{width:100%;height:330px;object-fit:cover;border-radius:22px} .photo-strip img:nth-child(2){transform:translateY(25px)}
+.night{background:#1c1714;color:#f4eadc;overflow:hidden} .night .text{color:#d9cabb} .night-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px} .night-grid img{width:100%;height:60vh;object-fit:cover;border-radius:28px;filter:saturate(.8)} 
+.key-pair{display:flex;align-items:center;justify-content:center;gap:clamp(12px,5vw,60px);margin:30px 0;cursor:pointer} .key-pair .n{font-family:Georgia,serif;font-size:clamp(76px,17vw,180px);line-height:.8;letter-spacing:-.06em;transition:transform .8s} .key-pair .green{color:var(--green)} .key-pair .redn{color:var(--red)} .key-pair .fit{font-size:30px;color:var(--gold)} .key-pair:hover .green{transform:translateX(8px)} .key-pair:hover .redn{transform:translateX(-8px)}
+.secret-note{position:absolute;border:0;background:#faf6ef99;color:var(--green);width:46px;height:46px;border-radius:50%;font-size:21px;cursor:pointer;box-shadow:0 8px 30px #3a2d2517} .secret-note.visible{animation:pulseNote 1.6s infinite} @keyframes pulseNote{50%{transform:scale(1.14);box-shadow:0 0 0 10px #304d3b0c}}
+#eggModal,.overlay{display:none;position:fixed;inset:0;z-index:90;background:#1e1713ed;color:#f8efe3;place-items:center;padding:25px} .overlay.active,#eggModal.active{display:grid} .modal-card{width:min(760px,100%);max-height:88vh;overflow:auto;border:1px solid #f8efe32b;border-radius:28px;padding:35px;background:#2c221d;text-align:center;position:relative} .close{position:absolute;right:16px;top:14px;border:0;background:none;color:#f8efe3;font-size:25px;cursor:pointer}
+.reveal-photo{width:min(480px,100%);max-height:65vh;object-fit:cover;border-radius:24px} .mini-story{font-family:Georgia,serif;font-size:clamp(24px,4vw,42px);line-height:1.15} .myth-card{padding:22px;border:1px solid #f8efe328;border-radius:20px;margin:14px 0} .cat-thief{font-size:46px;position:absolute;left:-80px;bottom:20px} .cat-thief.run{animation:catRun 2.4s ease-in forwards} @keyframes catRun{to{left:110%;transform:rotate(8deg)}}
+.letter-drop{font-size:82px;cursor:pointer;animation:dropLetter .8s cubic-bezier(.2,.9,.2,1)} @keyframes dropLetter{from{transform:translateY(-70vh) rotate(-15deg)}to{transform:translateY(0)}} .letter{background:#f4eadc;color:#392c24;border-radius:8px;padding:35px;max-width:650px;margin:auto;white-space:pre-line;line-height:1.6;text-align:left;box-shadow:0 20px 70px #0004;cursor:pointer;transform-style:preserve-3d} .letter-front{font-size:28px;text-align:center} .letter-back{display:none;font-family:Arial,sans-serif;font-size:14px} .letter.flipped .letter-front{display:none} .letter.flipped .letter-back{display:block}
+.echoes{height:150px;position:relative;margin-top:30px} .echo{position:absolute;font-family:Georgia,serif;font-style:italic;color:#806e61;opacity:.2;animation:echoFloat 7s infinite ease-in-out} .e1{left:8%;top:15%;font-size:28px} .e2{right:10%;top:55%;font-size:23px;animation-delay:-2s} .e3{left:45%;top:70%;font-size:20px;animation-delay:-4s} @keyframes echoFloat{50%{transform:translateY(-12px);opacity:.55}}
+.symbiosis{cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px} #symbiosisOverlay .modal-card{background:#eee6d8;color:#392c24} #symbiosisOverlay img{width:100%;max-height:58vh;object-fit:cover;border-radius:22px;margin-top:20px}
+.crazy{display:inline-block;border-bottom:1px dashed var(--red);cursor:pointer} #crazyAnswer{display:none;margin-top:12px;font-weight:bold;color:var(--green)}
+.game-card{margin:42px auto 0;max-width:700px;background:#30261f;color:#faf6ef;border-radius:28px;padding:25px 20px 28px} .game-label{font-size:10px;letter-spacing:.25em;color:#d6c6b2} .game-instruction{font-family:Georgia,serif;font-size:28px;margin:8px 0 18px} .cat-arena{height:260px;border:1px dashed #e9dccb44;border-radius:20px;position:relative;overflow:hidden;background:#3a2d25} .cat{position:absolute;z-index:5;touch-action:manipulation;min-width:82px;min-height:82px;left:50%;top:50%;transform:translate(-50%,-50%);font-size:64px;background:none;border:0;cursor:pointer;transition:left .28s ease,top .28s ease} .cat.tickled{animation:catTickle .48s ease;pointer-events:none} @keyframes catTickle{25%{transform:translate(-50%,-50%) rotate(-13deg) scale(1.14,.88)}50%{transform:translate(-50%,-50%) rotate(13deg) scale(.9,1.14)}75%{transform:translate(-50%,-50%) rotate(-9deg) scale(1.1,.92)}} .counter{margin-top:15px;font-size:12px;letter-spacing:.15em;color:#d8cabb}
+.prize,.question-box{display:none;margin:32px auto 0;max-width:700px} .prize{padding:30px;border:1px solid var(--line);border-radius:26px;background:#faf6efcc} .prize-title{font-family:Georgia,serif;font-size:60px;color:var(--green)} button.action{border:0;border-radius:999px;padding:14px 22px;cursor:pointer} .greenbtn{background:var(--green);color:white} .question{font-family:Georgia,serif;font-size:clamp(40px,7vw,74px);line-height:.95;margin:25px auto 32px} .question span{color:var(--red)} .actions{display:flex;justify-content:center;gap:12px} .yes{background:var(--green);color:white} .other{background:#fff8;color:var(--brown);border:1px solid var(--line)!important}
+#questionOverlay{background:var(--cream);color:var(--brown)} #questionOverlay .modal-card{background:transparent;border:0;overflow:visible} .yes-ending{display:none;text-align:center} .yes-ending img{width:min(440px,100%);max-height:48vh;object-fit:cover;border-radius:24px;margin:20px auto} .roses{font-size:34px;letter-spacing:4px}
+.no-scene{display:none;margin:25px auto 0;min-height:470px;position:relative;overflow:hidden;border-radius:30px;background:linear-gradient(180deg,#30261f,#17120f);color:#f8efe3;padding:35px 22px;text-align:center} .no-scene.active{display:block} .no-moon{position:absolute;width:118px;height:118px;border-radius:50%;background:#eee1c4;right:8%;top:30px;box-shadow:0 0 50px #eee1c455;animation:moonDrop 2s .4s both} .no-moon:after{content:"";position:absolute;width:118px;height:118px;border-radius:50%;background:#30261f;left:28px;top:-10px} .rose-field{position:absolute;left:50%;bottom:10px;width:96%;height:150px;transform:translateX(-50%);display:flex;justify-content:center;align-items:flex-end;gap:2px;flex-wrap:wrap} .lyric-rose{font-size:25px;opacity:0;animation:roseBloom .6s forwards} .no-bottle{position:absolute;left:8%;bottom:24px;font-size:66px} .no-title{position:relative;z-index:2;font-family:Georgia,serif;font-size:clamp(35px,6vw,60px)} .no-actions{position:relative;z-index:3;margin-top:25px} @keyframes moonDrop{from{transform:translateY(-180px)}} @keyframes roseBloom{from{opacity:0;transform:translateY(50px) scale(.3)}to{opacity:1;transform:none}}
+footer{text-align:center;padding:0 20px 45px;color:#887365;font-size:10px;letter-spacing:.17em}
+@media(max-width:700px){.memory,.night-grid{grid-template-columns:1fr} .photo-strip{grid-template-columns:1fr 1fr} .photo-strip img{height:260px} .photo-strip img:nth-child(2){transform:none} .night-grid img{height:52vh}}
+</style>
+</head>
+<body>
+<div id="ambient"><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div></div>
+<header><div class="logo"><span class="one">1.22</span> <button class="cross" onclick="togglePrayer()" aria-label="Open prayer">✝</button> · 12.2</div><div class="eyebrow" style="margin:0">S + M</div></header>
+<div id="prayer">Heavenly Father, I pray you keep my partner and I at peace together. Allow us to keep you at the center of our relationship and to seek you. I pray we remain in good communication and to stay humble. Guide us and protect us from any lies of the enemy.
+
+Remove any distractions or temptations that might affect this bond. We trust in your timing no matter what. We are thankful for one another. All praise goes to you God.
+
+In Jesus name I pray, Amen
+
+Mark 10:9
+“Therefore what God has joined together, let no one separate.”</div>
+
+<section class="hero" id="top"><div class="wrap"><div class="eyebrow">for Ameya</div><h1>Somehow,<br><span>Always you.</span></h1><div class="sub">No pressure. No expectations. No chains. Just a little world I made so you can see yourself the way I see you.</div><button class="enter" onclick="beginExperience()">come with me →</button></div></section>
+
+<section id="remember"><div class="wrap card"><div class="eyebrow">&nbsp;</div><h2>Let us remember<br>us out loud.</h2><div class="text"><p>What we have didn't start yesterday, it wasn't something new and unstructured. We have chapters that go back far. Some of our chapters were messy, some were easy, some were years apart. But, each time over and over it always felt familiar, safe, and full of care.</p></div></div></section>
+
+<section><div class="wrap memory"><div class="old-photo"><img src="assets/old_us.jpeg" alt="An old photo of us"><div class="scribble">before we knew what we were doing.</div></div><div><div class="eyebrow">chapter one · Amanda</div><h2>Same middle school.<br>Six chairs apart.</h2><div class="text"><p>We had gone to the same middle, sat in the same orchestra in the same instrument section 6 chairs apart never batted an eye towards each other. Both one of like 6 black kids in the school. Then Killian put us in the same lunch and somehow like glue we took a second and then we were hooked.</p></div></div></div></section>
+
+<section><div class="wrap card"><div class="eyebrow">Windows</div><div class="timeline"><div class="event"><div class="date">Every Day</div><h3>Glue.</h3><p>We talked every day. We went from hopping through the halls of schools to me hopping through your window. We was getting caught left and right. I met all your siblings and you met all of mine that mattered. We was it girl!.</p></div><div class="event"><div class="date">Inopportune</div><h3>The first chapter ended.</h3><p>We loved each other before either of us really knew how to hold a relationship. We both made mistakes. We weren't ready. Ending didn't mean what we had wasn't real — it meant we had growing to do.</p></div><div class="event"><div class="date">chapter...</div><h3>Still showing up.</h3><p>Over the summer we found friendship. Junior year we were really good friends. You were there for me and I was there for you. Then life moved, schools changed, relationships changed, and eventually we became years apart.</p></div></div></div></section>
+
+<section><div class="wrap"><div class="eyebrow center">and then, somehow</div><div class="quote">A parking lot.<br>A look.<br>A text that night.<br><em>Familiar again.</em></div><div class="text center"><p>Middle of May put us in front of each other again. We caught up. We laughed. We went to the gym, then the mall, and somehow the space between years started disappearing.</p><p>Then everyday became every day again.</p></div><button class="secret-note" data-egg="1" style="right:10%;bottom:13%" aria-label="Music easter egg">♫</button></div></section>
+
+<section><div class="wrap"><div class="eyebrow center">ordinary us</div><h2 class="center">The little things<br>became the whole thing.</h2><div class="photo-strip"><img src="assets/car_us.jpeg"><img src="assets/mirror_play.jpeg"><img src="assets/day_us.jpeg"></div><div class="text center"><p>Talking all day. Seeing each other whenever the opportunity allows. Sitting so close our faces forget personal space exists.</p><p><span class="crazy" onclick="toggleCrazy()">For the record: Meya is not crazy.</span></p><div id="crazyAnswer">Source: me. Case closed. The government may appeal.</div></div><button class="secret-note" data-egg="2" style="left:8%;bottom:12%" aria-label="Music easter egg">♫</button></div></section>
+
+<section class="night"><div class="wrap"><div class="eyebrow center" style="color:#bca995">our nights</div><div class="quote">Some nights we sleep.<br>Some nights we talk until there is<br><em style="color:#c99a94">nothing left to hide.</em></div><div class="night-grid"><img src="assets/night_carry.jpeg"><img src="assets/night_silhouette.jpeg"></div><div class="text center"><p>Nights matter to us. The quiet, the conversations, the stupid laughing, the honesty, the hours where the rest of the world gets small enough for us to hear each other.</p></div><button class="secret-note" data-egg="3" style="right:8%;bottom:8%;color:#d7b4ac;background:#ffffff12" aria-label="Music easter egg">♫</button></div></section>
+
+<section><div class="wrap"><div class="eyebrow center">in our key</div><div class="key-pair"><div class="n green">1.22</div><div class="fit">↔</div><div class="n redn">12.2</div></div><div class="text center"><p>Same numbers, arranged differently. Familiar pieces, different shapes, somehow fitting together.</p><p>Not everything has to match to belong together. Sometimes the pieces just make sense when they're next to each other.</p></div></div></section>
+
+<section><div class="wrap card"><div class="eyebrow">what I see when I look at us</div><div class="quote">We're not the same person.<br>We're <em>better together.</em></div><div class="text"><p>We give and take when we need to. We know when to be soft and when to tell the truth. You don't just tell me what I want to hear — you try with me.</p><p>You make me open my eyes to things I sometimes make excuses for. You challenge me without making me feel like I have to become someone else.</p><p><span class="symbiosis" onclick="openSymbiosis()">We are symbiosis.</span> Not perfection. Not dependence. Not losing ourselves in each other.</p><p>Two people who make room for one another, complement (with an e not an i) one another, and somehow make the whole thing feel more alive.</p><p>And, baby, you have enough common sense to be a genuine genius if laziness wasn't occasionally your greatest academic rival.</p></div><div class="echoes"><span class="echo e1">my baby</span><span class="echo e2">my favorite person</span><span class="echo e3">my hunny bunches</span></div></div></section>
+
+<section><div class="wrap card"><div class="eyebrow">the part that matters most</div><div class="text"><p>Meya,</p><p>I don't want you to read this and feel like you owe me anything.</p><p>I don't want this to feel like pressure, an expectation, or a chain.</p><p>I just want you to feel loved. Seen. Appreciated. Remembered. Chosen.</p><p>You are such a big, memorable part of my world. You make me feel things I thought I could never feel. You make me look at my life with my eyes a little more open.</p><p>I love that we can be honest with each other. I love that we show up. I love that we can laugh until we're not even making sense anymore and then turn around and have the deepest conversation.</p><p>I love the way we naturally reach for each other. The way we sit too close. The way being around you somehow feels both exciting and familiar.</p><p>I don't know every detail of where life will take us.</p><p>But I know I want to keep choosing you — freely, honestly, and with room for both of us to be ourselves.</p></div></div></section>
+
+<section><div class="wrap center"><div class="eyebrow">so, Meya...</div><h2>one last thing.</h2><div class="game-card"><div class="game-label">TICKLE THAT CAT</div><div class="game-instruction" id="gameInstruction">Catch her and tickle her <b>3 times</b>.</div><div class="cat-arena" id="catArena"><button class="cat" id="cat">🐈</button></div><div class="counter" id="counter">0 / 3</div></div><div class="prize" id="prize"><div class="prize-title">YOU WON. ♡</div><p>Open the prize.</p><button class="action greenbtn" onclick="openQuestion()">open the prize →</button></div></div></section>
+
+<footer>made with love · S + M · 1.22 ✝ 12.2</footer>
+
+<audio id="mainAudio" src="assets/main.mp3" preload="auto"></audio>
+<audio id="eggAudio" preload="auto"></audio>
+<audio id="rosesAudio" src="assets/roses.mp3" preload="auto"></audio>
+
+<div id="eggModal"><div class="modal-card" id="eggContent"><button class="close" onclick="closeEgg()">×</button></div></div>
+
+<div class="overlay" id="symbiosisOverlay" onclick="closeSymbiosis(event)"><div class="modal-card"><button class="close" onclick="closeSymbiosis()">×</button><div class="eyebrow">we are symbiosis.</div><div class="quote">Not complete because of each other.<br><em>Complemented by each other.</em></div><img src="assets/mirror_soft.jpeg"><div class="text center"><p>Two whole people making room for one another. Click anywhere outside this card to come back.</p></div></div></div>
+
+<div class="overlay" id="questionOverlay"><div class="modal-card" id="questionCard"><div id="questionMain"><div class="eyebrow">Dear Ameya,</div><div class="question">will you let me love you<br><span>as your girlfriend?</span></div><div class="actions"><button class="action yes" onclick="sayYes()">yes ♡</button><button class="action other" onclick="sayNo()">no</button></div><div class="no-scene" id="noScene"><div class="no-moon"></div><div class="no-title">You really clicked no? Okay. Tiny counteroffer.</div><p>If I had two dozen roses… an older bottle of wine… and somehow hung the moon… would it change your mind?</p><div class="rose-field" id="roseField"></div><div class="no-bottle">🍷</div><div class="no-actions"><button class="action" onclick="backToQuestion()">try that again ♡</button> <button class="action other" onclick="noAgain()">no is still no</button></div></div></div><div class="yes-ending" id="yesEnding"><div class="roses">🌹 🌹 🌹 🌹 🌹</div><div class="question">Dear Ameya,<br><span>I love you ♥</span></div><img src="assets/final_us.jpeg"><div class="eyebrow">chosen freely. loved loudly. held gently.</div></div></div></div>
+
+<script>
+const main=document.getElementById('mainAudio'), egg=document.getElementById('eggAudio'), roses=document.getElementById('rosesAudio');
+let mainWasPlaying=false, audioCtx, analyser, data, source;
+function beginExperience(){
+  document.getElementById('remember').scrollIntoView({behavior:'smooth'});
+  main.volume=.72; main.play().catch(()=>{});
+  setupReactive();
+}
+function setupReactive(){
+  if(audioCtx) return;
+  try{
+    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    analyser=audioCtx.createAnalyser(); analyser.fftSize=128;
+    data=new Uint8Array(analyser.frequencyBinCount);
+    source=audioCtx.createMediaElementSource(main); source.connect(analyser); analyser.connect(audioCtx.destination);
+    react();
+  }catch(e){}
+}
+function react(){
+  requestAnimationFrame(react); if(!analyser)return;
+  analyser.getByteFrequencyData(data);
+  const bass=(data[2]+data[3]+data[4])/765, mids=(data[10]+data[15]+data[20])/765;
+  document.querySelector('.a').style.transform=`scale(${1+bass*.16}) translate(${bass*10}px,0)`;
+  document.querySelector('.b').style.transform=`scale(${1+mids*.14}) translate(0,${mids*-9}px)`;
+  document.querySelector('.c').style.opacity=.1+bass*.18;
+}
+function togglePrayer(){const p=document.getElementById('prayer');p.style.display=p.style.display==='block'?'none':'block'}
+function toggleCrazy(){const x=document.getElementById('crazyAnswer');x.style.display=x.style.display==='block'?'none':'block'}
+
+const eggInfo={
+  1:{src:'assets/egg1.mp3',type:'photo'},
+  2:{src:'assets/egg2.mp3',type:'story'},
+  3:{src:'assets/egg3.mp3',type:'letter'}
+};
+document.querySelectorAll('.secret-note').forEach(n=>{
+  new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('visible',e.isIntersecting)),{threshold:.6}).observe(n);
+  n.addEventListener('click',()=>openEgg(n.dataset.egg));
+});
+function openEgg(n){
+  mainWasPlaying=!main.paused; main.pause(); egg.src=eggInfo[n].src; egg.currentTime=0; egg.play().catch(()=>{});
+  const c=document.getElementById('eggContent'); c.innerHTML='<button class="close" onclick="closeEgg()">×</button>';
+  if(eggInfo[n].type==='photo') c.innerHTML+=`<div class="eyebrow">you found us</div><img class="reveal-photo" src="assets/mirror_kiss.jpeg"><div class="mini-story">Some memories don't need an explanation. They just need somewhere safe to live.</div>`;
+  if(eggInfo[n].type==='story') c.innerHTML+=`<div class="eyebrow">a tiny love story, interrupted by cats</div><div class="myth-card"><div class="mini-story">Apollo carried light across the sky. I like to think love can feel like that too — not owning the sun, just noticing when somebody makes the world warmer.</div></div><div class="myth-card"><div class="mini-story">Atlas was made to carry the heavens. I don't want us carrying each other's whole world. I want us beside each other when the sky gets heavy.</div></div><div class="cat-thief" id="catThief">🐈‍⬛📜</div><button class="action" onclick="stealMyths()">release the cat →</button>`;
+  if(eggInfo[n].type==='letter') c.innerHTML+=`<div class="eyebrow">special delivery</div><div class="letter-drop" onclick="openLetter()">✉️</div><div id="letterWrap" style="display:none"><div class="letter" id="promiseLetter" onclick="flipLetter()"><div class="letter-front">Dear Ameya,<br>I love you - ♥<br><small style="font-family:Arial">double tap / tap again to turn me over</small></div><div class="letter-back">My love, I have five promises to make.<br><br>One. I promise to always consider you.<br><br>Two. I promise to hug you with nothing but love and compassion every chance I get.<br><br>Three. I promise to love you with all my heart, to never let the world dim your light, to see you and hear you even when my ears may be clogged or my eyes may be shut.<br><br>Four. I promise to keep learning you everyday and to seek your beauty in every way.<br><br>Five. Last but surely not least. I promise to not ever let you be a fool. I promise to love you. To choose you. You have me in a way no one else could ever get access too. I promise to cherish you and appreciate you. To value you and to love you. I promise to trust you and notice you. To hear you when your voice may sound quiet. To lift you when you want nothing but to fall. I promise to sit with you whenever you need a moment to regroup and comeback. A promise is a comfort to a fool but I won’t let you be nobody’s fool. My promises are devotions. They are something you can count on. I love you my girl.</div></div></div>`;
+  document.getElementById('eggModal').classList.add('active');
+}
+function closeEgg(){egg.pause();document.getElementById('eggModal').classList.remove('active');if(mainWasPlaying)main.play().catch(()=>{})}
+function stealMyths(){const cat=document.getElementById('catThief');cat.classList.add('run');setTimeout(()=>document.querySelectorAll('#eggContent .myth-card').forEach(x=>x.style.visibility='hidden'),1300)}
+function openLetter(){document.querySelector('.letter-drop').style.display='none';document.getElementById('letterWrap').style.display='block'}
+let lastLetterTap=0;
+function flipLetter(){const now=Date.now(); const l=document.getElementById('promiseLetter'); if(now-lastLetterTap<450 || !l.classList.contains('flipped'))l.classList.toggle('flipped'); lastLetterTap=now}
+
+function openSymbiosis(){document.getElementById('symbiosisOverlay').classList.add('active')}
+function closeSymbiosis(e){if(!e || e.target.id==='symbiosisOverlay')document.getElementById('symbiosisOverlay').classList.remove('active')}
+
+let hits=0,locked=false; const cat=document.getElementById('cat'),arena=document.getElementById('catArena'),counter=document.getElementById('counter'),instruction=document.getElementById('gameInstruction'),prize=document.getElementById('prize');
+function moveCat(){const pad=48,maxX=Math.max(pad,arena.clientWidth-pad),maxY=Math.max(pad,arena.clientHeight-pad);cat.style.left=(pad+Math.random()*Math.max(1,maxX-pad))+'px';cat.style.top=(pad+Math.random()*Math.max(1,maxY-pad))+'px'}
+function tickle(e){e.preventDefault();if(locked||hits>=3)return;locked=true;hits++;counter.textContent=hits+' / 3';cat.classList.add('tickled');cat.textContent='😹';instruction.innerHTML=hits<3?'<b>HEHEHE 😹</b> — catch her again!':'<b>Okay, okay. You got her. 😹♡</b>';setTimeout(()=>{cat.classList.remove('tickled');if(hits<3){cat.textContent='🐈';moveCat();locked=false}else{cat.style.display='none';confetti();setTimeout(()=>prize.style.display='block',450)}},480)}
+cat.addEventListener('click',tickle);cat.addEventListener('touchend',tickle,{passive:false});
+
+function openQuestion(){document.getElementById('questionOverlay').classList.add('active');document.getElementById('questionMain').style.display='block';document.getElementById('yesEnding').style.display='none'}
+function sayYes(){roses.pause();document.getElementById('questionMain').style.display='none';document.getElementById('yesEnding').style.display='block';confetti()}
+function sayNo(){main.pause();document.getElementById('noScene').classList.add('active');const f=document.getElementById('roseField');f.innerHTML='';for(let i=0;i<24;i++){const r=document.createElement('span');r.className='lyric-rose';r.textContent='🌹';r.style.animationDelay=(.7+i*.07)+'s';f.appendChild(r)}roses.currentTime=0;roses.play().catch(()=>{})}
+function backToQuestion(){roses.pause();document.getElementById('noScene').classList.remove('active')}
+function noAgain(){roses.pause();alert('Okay okay 😭 your no is real. I still love you. ♡')}
+function confetti(){for(let i=0;i<70;i++){const x=document.createElement('span');x.textContent=['✦','♡','·','♥'][i%4];x.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:-5vh;color:${i%2?'#8f3f3f':'#304d3b'};font-size:${10+Math.random()*24}px;z-index:999;pointer-events:none;transition:transform 2.4s ease,opacity 2.4s`;document.body.appendChild(x);requestAnimationFrame(()=>{x.style.transform=`translate(${(Math.random()-.5)*180}px,110vh) rotate(${Math.random()*500}deg)`;x.style.opacity=0});setTimeout(()=>x.remove(),2600)}}
+</script>
+</body></html>
